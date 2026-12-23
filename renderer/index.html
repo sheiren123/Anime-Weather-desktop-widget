@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>天气表情挂件</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" data-mode="card-small">
+    <div id="stage">
+      <img id="char" src="assets/placeholder.svg" draggable="false" alt="角色">
+    </div>
+
+    <!-- 2×2 卡片：底部胶囊只显示 天气 + 温度 -->
+    <div id="pill">
+      <span id="wLabel">定位中…</span>
+      <span id="wTemp"></span>
+      <button id="refreshBtn" class="icon-btn" title="立即刷新" aria-label="立即刷新">↻</button>
+    </div>
+
+    <!-- 4×2 卡片：右侧面板只显示 天气 + 温度 -->
+    <div id="widePanel">
+      <div id="wideLabel">定位中…</div>
+      <div id="wideTemp"></div>
+      <button id="wideRefresh" class="icon-btn wide-btn" title="立即刷新" aria-label="立即刷新">↻</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

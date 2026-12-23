@@ -1,0 +1,49 @@
+{
+  "name": "anime-weather-widget-desktop",
+  "version": "0.1.0",
+  "description": "天气表情桌面挂件：按天气切换动漫角色表情（卡片 2×2 / 4×2 + 透明桌宠）",
+  "main": "src/main.js",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^34.5.8",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.animeweather.desktop",
+    "productName": "天气表情挂件",
+    "copyright": "Personal non-commercial project",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "renderer/**/*",
+      "build/icon.ico",
+      "build/tray.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "artifactName": "AnimeWeatherWidget-Desktop-${version}-portable.exe"
+    },
+    "portable": {
+      "artifactName": "AnimeWeatherWidget-Desktop-${version}-portable.exe",
+      "unicode": true
+    }
+  }
+}

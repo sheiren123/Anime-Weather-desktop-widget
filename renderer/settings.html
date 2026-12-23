@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+  <title>天气表情挂件 · 设置</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #f2f5fb; color: #1f2a44; font-family: "Microsoft YaHei UI", "Microsoft YaHei", sans-serif; font-size: 14px; }
+    body { padding: 18px 22px 26px; }
+    h1 { font-size: 19px; margin: 0 0 14px; letter-spacing: 1px; }
+    h2 { font-size: 14px; margin: 0 0 10px; color: #3a4a6b; letter-spacing: 0.5px; }
+    .card { background: #fff; border-radius: 14px; padding: 14px 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(31, 42, 68, 0.08); }
+    .row { display: flex; align-items: center; gap: 10px; margin: 7px 0; flex-wrap: wrap; }
+    .row .k { width: 86px; color: #7b88a3; flex: none; }
+    .row .v { font-weight: 600; }
+    .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; background: #e8f0ff; color: #2c5cc5; font-weight: 600; }
+    .pill.warn { background: #fff1e0; color: #b25a00; }
+    .pill.err { background: #ffe5e5; color: #b42323; }
+    .err-text { color: #b42323; font-size: 12px; margin-top: 4px; }
+    .modes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .mode-btn { flex: 1; min-width: 130px; border: 2px solid #dbe3f2; border-radius: 12px; padding: 10px 8px; text-align: center; cursor: pointer; background: #fafcff; transition: all 0.15s ease; }
+    .mode-btn:hover { border-color: #9db7ef; }
+    .mode-btn.active { border-color: #3d7bff; background: #eaf1ff; color: #1d4fc4; font-weight: 700; }
+    .mode-btn small { display: block; font-weight: 400; color: #7b88a3; margin-top: 3px; font-size: 12px; }
+    .checks { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+    label.check { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    input[type="checkbox"], input[type="radio"] { accent-color: #3d7bff; width: 15px; height: 15px; }
+    input[type="text"], select { border: 1px solid #cfd9ec; border-radius: 9px; padding: 8px 10px; font-size: 14px; font-family: inherit; outline: none; background: #fff; color: #1f2a44; }
+    input[type="text"]:focus, select:focus { border-color: #3d7bff; }
+    button.btn { border: 1px solid #cfd9ec; background: #fff; border-radius: 9px; padding: 8px 14px; font-size: 13px; font-family: inherit; cursor: pointer; color: #1f2a44; }
+    button.btn:hover { background: #f2f6ff; border-color: #9db7ef; }
+    button.btn.primary { background: #3d7bff; border-color: #3d7bff; color: #fff; }
+    button.btn.primary:hover { background: #2f6aec; }
+    #cityInput { flex: 1; min-width: 180px; }
+    #results { list-style: none; margin: 8px 0 0; padding: 0; max-height: 170px; overflow: auto; }
+    #results li { padding: 7px 10px; border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; gap: 10px; }
+    #results li:hover { background: #eef4ff; }
+    #results li .sub { color: #7b88a3; font-size: 12px; }
+    .note { color: #7b88a3; font-size: 12px; line-height: 1.7; margin-top: 6px; }
+    .foot { display: flex; justify-content: space-between; align-items: center; color: #93a0b8; font-size: 12px; margin-top: 4px; }
+    .toast { color: #1f8a4c; font-size: 12px; margin-left: 6px; }
+    select { min-width: 170px; }
+    code { background: #eef2fa; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>天气表情挂件 · 设置</h1>
+
+  <div class="card">
+    <h2>当前状态</h2>
+    <div class="row"><span class="k">天气</span><span class="v" id="stWeather">—</span><span class="pill" id="stSource" style="display:none"></span></div>
+    <div class="row"><span class="k">位置</span><span class="v" id="stLocation">—</span></div>
+    <div class="row"><span class="k">更新时间</span><span class="v" id="stTime">—</span></div>
+    <div class="err-text" id="stError" style="display:none"></div>
+    <div class="note">刷新失败时会保留上一次成功的表情图，并在下方显示原因；详细日志见 <code>logs/weather.log</code>。</div>
+  </div>
+
+  <div class="card">
+    <h2>形态</h2>
+    <div class="modes">
+      <div class="mode-btn" data-mode="card-small">卡片 2×2<small>正方形，只显示天气与温度</small></div>
+      <div class="mode-btn" data-mode="card-wide">卡片 4×2<small>横向，左侧人物右侧天气</small></div>
+      <div class="mode-btn" data-mode="pet">桌宠<small>透明只显示人物，带呼吸与点击反应</small></div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <span class="k">行为</span>
+      <div class="checks">
+        <label class="check"><input type="checkbox" id="cbTop"> 始终置顶</label>
+        <label class="check"><input type="checkbox" id="cbThrough"> 鼠标穿透</label>
+        <label class="check"><input type="checkbox" id="cbAuto"> 开机自启</label>
+      </div>
+    </div>
+    <div class="note">开启“鼠标穿透”后挂件不再接收鼠标事件，需右键托盘图标取消勾选；挂件可直接按住拖动，单击人物触发互动，右键弹出菜单。</div>
+  </div>
+
+  <div class="card">
+    <h2>位置</h2>
+    <div class="row">
+      <span class="k">当前</span>
+      <span class="v" id="locName">未设置（使用 IP 自动定位）</span>
+      <button class="btn" id="btnUseIp" type="button">使用 IP 自动定位</button>
+    </div>
+    <div class="row">
+      <input type="text" id="cityInput" placeholder="输入城市名搜索，例如：北京、上海、西安、Tokyo">
+      <button class="btn primary" id="btnSearch" type="button">搜索</button>
+    </div>
+    <ul id="results"></ul>
+    <div class="note">PC 端没有手机那样的系统定位权限，默认用 IP 粗定位（城市级），可能偏差到邻近城市；可在这里搜索并锁定具体城市。IP 定位结果每 6 小时自动重新解析一次。</div>
+  </div>
+
+  <div class="card">
+    <h2>调试（验证“天气 → 表情”映射）</h2>
+    <div class="row">
+      <span class="k">数据源</span>
+      <select id="selDebug">
+        <option value="">自动（真实接口：小米 → Open-Meteo 降级）</option>
+        <option value="SUNNY">晴 → 开心（26°）</option>
+        <option value="CLOUDY">多云 → 平静（22°）</option>
+        <option value="RAINY">雨 → 委屈（18°）</option>
+        <option value="THUNDER">雷阵雨 → 害怕（20°）</option>
+        <option value="SNOW">雪 → 惊讶（-2°）</option>
+        <option value="NIGHT">晴夜 → 困倦（15°）</option>
+      </select>
+    </div>
+    <div class="note">选择假数据后，挂件立即切到对应表情与温度，不再请求网络；改回“自动”恢复真实链路。</div>
+  </div>
+
+  <div class="card">
+    <h2>数据来源与限制</h2>
+    <div class="note">
+      1. 真实链路先请求小米天气公开接口（wtr-v3，非官方接口，可能随时失效），失败、字段变更或返回异常时自动降级到 Open-Meteo，并在状态与日志中标注实际来源。<br>
+      2. 天气数据由 <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo.com</a> 提供（CC BY 4.0，非商业使用）；IP 定位由 ipwho.is / ip-api.com 提供，城市搜索由 Open-Meteo Geocoding 提供。<br>
+      3. 本程序为个人非商业项目，每 30 分钟刷新一次，失败保留上一次画面。
+    </div>
+  </div>
+
+  <div class="foot">
+    <span>天气表情挂件 0.1.0（PC 端）</span>
+    <span><button class="btn" id="btnLogs" type="button">打开日志目录</button></span>
+  </div>
+
+  <script src="settings.js"></script>
+</body>
+</html>

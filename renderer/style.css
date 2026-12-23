@@ -1,0 +1,211 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  cursor: default;
+}
+
+#app {
+  position: fixed;
+  inset: 0;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#char {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: auto;
+  -webkit-user-drag: none;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.26));
+}
+
+/* ---------- 2×2 卡片 ---------- */
+
+#pill {
+  position: absolute;
+  left: 50%;
+  bottom: 5px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 4px 3px 12px;
+  border-radius: 999px;
+  background: rgba(18, 24, 40, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+#wLabel {
+  line-height: 1;
+}
+
+#wTemp {
+  line-height: 1;
+  opacity: 0.92;
+}
+
+#wTemp:empty {
+  display: none;
+}
+
+.icon-btn {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 22px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.icon-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.icon-btn:active {
+  transform: scale(0.9);
+}
+
+.icon-btn.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- 4×2 卡片 ---------- */
+
+#widePanel {
+  display: none;
+}
+
+#app[data-mode="card-wide"] #stage {
+  right: 228px;
+}
+
+#app[data-mode="card-wide"] #pill {
+  display: none;
+}
+
+#app[data-mode="card-wide"] #widePanel {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 208px;
+  padding: 20px 12px 14px;
+  border-radius: 26px;
+  background: rgba(18, 24, 40, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+#wideLabel {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+#wideTemp {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  opacity: 0.95;
+  white-space: nowrap;
+}
+
+#wideTemp:empty {
+  display: none;
+}
+
+.wide-btn {
+  margin-top: 10px;
+  width: 28px;
+  height: 28px;
+  font-size: 17px;
+  line-height: 28px;
+}
+
+/* ---------- 桌宠 ---------- */
+
+#app[data-mode="pet"] #pill,
+#app[data-mode="pet"] #widePanel {
+  display: none;
+}
+
+#app[data-mode="pet"] #char {
+  animation: breathe 3.6s ease-in-out infinite;
+  transform-origin: 50% 88%;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1) translateY(0);
+  }
+  50% {
+    transform: scale(1.025, 0.985) translateY(2px);
+  }
+}
+
+/* 点击互动时的整体弹跳（卡片与桌宠共用；放在 stage 上避免与呼吸动画冲突） */
+#stage.pop {
+  animation: pop 0.42s ease-out;
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.07) translateY(-6px) rotate(-1.5deg);
+  }
+  65% {
+    transform: scale(0.985) translateY(0) rotate(0.6deg);
+  }
+  100% {
+    transform: scale(1) translateY(0) rotate(0deg);
+  }
+}
