@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">天气表情小组件</string>
+    <string name="widget_name_compact">天气表情 2×2</string>
+    <string name="widget_name_wide">天气表情 4×2</string>
+    <string name="widget_description_compact">显示当前天气对应的角色表情（2×2 紧凑尺寸）</string>
+    <string name="widget_description_wide">角色表情 + 天气与数据来源，带手动刷新（4×2 宽尺寸）</string>
+
+    <!-- HyperOS 省电策略提示：README 与应用内均需保留 -->
+    <string name="hyperos_battery_tip">HyperOS 省电策略提示：系统会节流后台刷新，30 分钟周期任务可能被延迟。请前往 系统设置 → 应用 → 应用管理 → 天气表情小组件 → 省电策略，选择「无限制」；建议同时允许「自启动」。未设置时小组件可能长时间不更新，可点小组件上的「↻」手动刷新；刷新失败会保留上一次成功的图片。</string>
+    <string name="credit_tip">天气数据：Open-Meteo（open-meteo.com，CC BY 4.0）；小米天气 wtr-v3 为非官方接口，仅作优先尝试，失败自动降级。角色表情图仅限个人非商业使用。</string>
+</resources>
